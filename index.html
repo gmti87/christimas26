@@ -347,6 +347,21 @@
                 opacity: 0.3;
             }
         }
+
+        @media (max-width: 768px) {
+            .msg-natal {
+                font-size: 22px;
+            }
+
+            .neve {
+                text-shadow: none;
+            }
+
+            .lua {
+                box-shadow: none;
+            }
+        }
+        
     </style>
 </head>
 
@@ -429,7 +444,8 @@
             }, 10000);
         }
 
-        setInterval(criarNeve, 150);
+        //setInterval(criarNeve, 150);
+        setInterval(criarNeve, 600);
     </script>
 
 </body>
