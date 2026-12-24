@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trenó do Papai Noel em CSS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0b132b, #1c2541);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Lua no fundo */
+        .lua {
+            position: absolute;
+            top: 60px;
+            right: 120px;
+            width: 90px;
+            height: 90px;
+            background: #fdfcdc;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #fdfcdc;
+        }
+
+        /* Container que atravessa a tela */
+        .cena-voo {
+            position: absolute;
+            display: flex;
+            align-items: flex-end;
+            gap: 40px;
+            animation: atravessarTela 12s linear infinite;
+        }
+
+        /* Grupo animado (sobe e desce suavemente) */
+        .conjunto-natal {
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+            animation: flutuar 2s ease-in-out infinite alternate;
+        }
+
+        /* --- TRENÓ --- */
+        .treno {
+            position: relative;
+            width: 140px;
+            height: 70px;
+        }
+
+        .treno-corpo {
+            position: absolute;
+            bottom: 15px;
+            width: 130px;
+            height: 45px;
+            background: #c1121f;
+            border-radius: 10px 10px 30px 30px;
+            border-top: 6px solid #ffb703;
+        }
+
+        /* Encosto do trenó */
+        .treno-corpo::before {
+            content: '';
+            position: absolute;
+            top: -22px;
+            left: 0;
+            width: 35px;
+            height: 25px;
+            background: #c1121f;
+            border-radius: 15px 15px 0 0;
+            border-top: 5px solid #ffb703;
+        }
+
+        /* Esqui (base) do trenó */
+        .treno-esqui {
+            position: absolute;
+            bottom: 0;
+            left: -5px;
+            width: 150px;
+            height: 8px;
+            border-bottom: 5px solid #ffb703;
+            border-right: 5px solid #ffb703;
+            border-radius: 0 0 20px 10px;
+        }
+
+        /* --- PAPAI NOEL --- */
+        .papai-noel {
+            position: absolute;
+            top: -28px;
+            left: 40px;
+        }
+
+        .noel-cabeca {
+            width: 24px;
+            height: 24px;
+            background: #ffcdb2;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        /* Barba */
+        .noel-cabeca::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: -2px;
+            width: 28px;
+            height: 18px;
+            background: #fff;
+            border-radius: 0 0 15px 15px;
+        }
+
+        /* Gorro */
+        .noel-gorro {
+            position: absolute;
+            top: -14px;
+            left: -2px;
+            width: 26px;
+            height: 16px;
+            background: #c1121f;
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* Pompom do gorro */
+        .noel-gorro::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -6px;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        /* --- RÉDEA (CORDA) --- */
+        .redea {
+            width: 70px;
+            height: 25px;
+            border-bottom: 2px solid #ffb703;
+            border-radius: 50%;
+            margin-bottom: 35px;
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+
+        /* --- RENA (RUDOLPH) --- */
+        .rena {
+            position: relative;
+            width: 80px;
+            height: 75px;
+            margin-bottom: 10px;
+        }
+
+        .rena-corpo {
+            position: absolute;
+            bottom: 20px;
+            left: 10px;
+            width: 55px;
+            height: 28px;
+            background: #8d5524;
+            border-radius: 15px;
+        }
+
+        /* Pescoço e cabeça */
+        .rena-cabeca {
+            position: absolute;
+            top: 8px;
+            right: 0;
+            width: 28px;
+            height: 22px;
+            background: #8d5524;
+            border-radius: 10px 15px 10px 5px;
+        }
+
+        /* Nariz vermelho */
+        .rena-nariz {
+            position: absolute;
+            top: 6px;
+            right: -5px;
+            width: 9px;
+            height: 9px;
+            background: #ff0000;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff0000;
+        }
+
+        /* Chifres */
+        .rena-chifre {
+            position: absolute;
+            top: -14px;
+            left: 6px;
+            width: 4px;
+            height: 16px;
+            background: #e0ac69;
+            transform: rotate(-15deg);
+        }
+
+        .rena-chifre::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: -5px;
+            width: 12px;
+            height: 3px;
+            background: #e0ac69;
+        }
+
+        /* Pernas da rena */
+        .perna {
+            position: absolute;
+            bottom: 0;
+            width: 6px;
+            height: 22px;
+            background: #6f421b;
+            border-radius: 3px;
+            transform-origin: top center;
+        }
+
+        .perna.tras {
+            left: 16px;
+            animation: galopar 0.4s ease-in-out infinite alternate;
+        }
+
+        .perna.frente {
+            left: 50px;
+            animation: galopar 0.4s ease-in-out infinite alternate-reverse;
+        }
+
+        .msg-natal {
+            /* color: white; */
+
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            font-size: 30px;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            animation: piscar 1s infinite alternate;
+
+        }
+
+        .imgs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .img-p {
+            width: 110px;
+            height: 110px;
+            border: 2px solid #ffb703;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 12px white;
+            flex-shrink: 0;
+        }
+
+        .img-p img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+
+
+        /* NEVE CAINDO */
+        .neve {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 15px;
+            pointer-events: none;
+            z-index: 1000;
+            animation: cair linear infinite;
+            text-shadow: 0 0 5px white;
+        }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes atravessarTela {
+            0% {
+                left: -350px;
+            }
+
+            100% {
+                left: 110vw;
+            }
+        }
+
+        @keyframes flutuar {
+            0% {
+                transform: translateY(0px) rotate(-2deg);
+            }
+
+            100% {
+                transform: translateY(-25px) rotate(2deg);
+            }
+        }
+
+        @keyframes galopar {
+            0% {
+                transform: rotate(-25deg);
+            }
+
+            100% {
+                transform: rotate(25deg);
+            }
+        }
+
+        @keyframes piscar {
+            0% {
+                opacity: 1;
+                color: #ffffff;
+                text-shadow: 0 0 10px red, 0 0 20px red;
+            }
+
+            100% {
+                opacity: 0.3;
+                color: #ff0000;
+                text-shadow: 0 0 15px white, 0 0 30px white;
+            }
+
+        }
+
+        @keyframes cair {
+            0% {
+                transform: translateY(-10px) translateX(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) translateX(50px);
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="lua"></div>
+
+    <div class="cena-voo">
+        <div class="conjunto-natal">
+
+            <!-- Trenó e Papai Noel -->
+            <div class="treno">
+                <div class="papai-noel">
+                    <div class="noel-cabeca">
+                        <div class="noel-gorro"></div>
+                    </div>
+                </div>
+                <div class="treno-corpo"></div>
+                <div class="treno-esqui"></div>
+            </div>
+
+            <!-- Corda ligando o trenó à rena -->
+            <div class="redea"></div>
+
+            <!-- Rena -->
+            <div class="rena">
+                <div class="perna tras"></div>
+                <div class="perna frente"></div>
+                <div class="rena-corpo"></div>
+                <div class="rena-cabeca">
+                    <div class="rena-chifre"></div>
+                    <div class="rena-nariz"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="msg-natal">
+        <div class="imgs">
+            <div class="img-p">
+                <img src="https://scontent.frao1-1.fna.fbcdn.net/v/t39.30808-6/921270712_28963891273310393_1406442051835376806_n.avif?stp=dst-jpg_tt6&cstp=mx1006x1342&ctp=s1006x1342&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeFJSYQjf5Sw61pbcoEQP2gp7XV-wrFsasDtdX7CsWxqwDqQpPu7UqDl0Rrgh0lkZSYdvUlTM5qT1852CSaMtZyv&_nc_ohc=1Ac2FhtuDSEQ7kNvwHxanRx&_nc_oc=Adr4-hNBQOTzO2gEYosMJ1iIfH3HVwQT74F6i16MB7PVfmCN0XB5vH_elKbv5YPnJW_cWVR6V-5-uCG1SbqBaM0f&_nc_zt=23&_nc_ht=scontent.frao1-1.fna&_nc_gid=dZ_CsJKNyLH8NSbKBNCOtA&_nc_ss=7b3a8&oh=00_AQXmV3mQf7LxyDdsQsLK4pD-WNa1avEgNn0QyUHg-TMOOw&oe=6B33460D"
+                    alt="gabriel">
+            </div>
+            <div class="img-p">
+                <img src="https://scontent.frao1-2.fna.fbcdn.net/v/t39.30808-6/926880073_28963891246643729_5102255791719710615_n.avif?stp=dst-jpg_tt6&cstp=mx429x576&ctp=s429x576&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeHwpRodwyxcg2zqOy58av4YNC_WZ7jgp1E0L9ZnuOCnUQJHB2u1HKnFv2EXKIy7e9YD9InWbdgd6kAHBVTTS03-&_nc_ohc=G_EOdhUTRVAQ7kNvwEtH1T4&_nc_oc=AdogldftYv6uIwnZaQo2mtyr1ZbVnq-qG_RcHkisMFI5uBgcZss6QWNI5lfUZ80Q7ug9tw5ZDZ94hyHTDr0ET77s&_nc_zt=23&_nc_ht=scontent.frao1-2.fna&_nc_gid=7TZ4qNegVxLerOWhCBjs3Q&_nc_ss=7b3a8&oh=00_AQVEzWbf7H-yEROq1FNu1AtTto4Be7XGwfJmqp_QxKsjlA&oe=6B333445"
+                    alt="Maria Luzia">
+            </div>
+            <div class="img-p">
+                <img src="https://scontent.frao1-2.fna.fbcdn.net/v/t39.30808-6/927091439_28963891226643731_2581460045065649967_n.avif?stp=dst-jpg_tt6&cstp=mx429x576&ctp=s429x576&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeEXRdr-1dOqjYCBYscyZSquaTHtCmp2Da5pMe0KanYNroNDHmUKT-x-hEyK3ptcgLveM-dSGH-KaQLCepdayKdu&_nc_ohc=UOWVkpt5g28Q7kNvwFMAgdA&_nc_oc=AdpIA7Nasbp31kwk2VGxumSUw23E5WwDgx4nO8eypA1U5JuDXhLyDn8p7kHYQ2Q3bhP1KslggIxtue2KWcaTSjPl&_nc_zt=23&_nc_ht=scontent.frao1-2.fna&_nc_gid=boKXqwzp9OWRlVGizC-M_g&_nc_ss=7b3a8&oh=00_AQXKw1C03DgT9qXY3NQZ_P53NLeuMj8cGZSnQF1Vf4WT5w&oe=6B333BB7"
+                    alt="Maura">
+            </div>
+            <div class="img-p">
+                <img src="https://scontent.frao1-1.fna.fbcdn.net/v/t39.30808-6/925675129_28963891403310380_8187191781672897952_n.avif?stp=dst-jpg_tt6&cstp=mx862x1149&ctp=s862x1149&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeE96E0npJuMT1vWnvf__zkFOnP68J4scYc6c_rwnixxhy4JSP0QGZVfWunI84cRWA_Ldp13W3GMhMtGbtbLIyTR&_nc_ohc=1Aupnh-geY4Q7kNvwFEh0X6&_nc_oc=AdqPD8FTOQbPRgMh0YDMCiOSRmqwkRAMnHWyRHBgaj2Cn4EssHNq0BUpHJqewc-5NBJYF8PqQ0KItKMDO0sBaWtT&_nc_zt=23&_nc_ht=scontent.frao1-1.fna&_nc_gid=Rgn0tWUqzWwx1dOKYWfzsg&_nc_ss=7b3a8&oh=00_AQUi-ktpsPbO5phuU-m1japAs5vf9UR3furif3DK2qbWUQ&oe=6B335515"
+                    alt="Wayner">
+            </div>
+        </div>
+        <br>
+        Lhe desejamos um 
+        <br>
+        🎄 Feliz Natal! 🎅
+    </div>
+
+    <script>
+        function criarNeve() {
+            const floco = document.createElement("div");
+
+            floco.classList.add("neve");
+            floco.innerHTML = "❄";
+
+            floco.style.left = Math.random() * 100 + "vw";
+            floco.style.fontSize = (Math.random() * 15 + 10) + "px";
+            floco.style.animationDuration = (Math.random() * 5 + 5) + "s";
+            floco.style.opacity = Math.random();
+
+            document.body.appendChild(floco);
+
+            setTimeout(() => {
+                floco.remove();
+            }, 10000);
+        }
+
+        setInterval(criarNeve, 150);
+    </script>
+
+</body>
+
+</html>
