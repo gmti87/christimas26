@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <head>
     <meta charset="UTF-8">
-    <title>Trenó do Papai Noel em CSS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b132b">
+    <title>Trenó do Papai Noel</title>
+
     <style>
         * {
             margin: 0;
@@ -13,60 +13,61 @@
             box-sizing: border-box;
         }
 
-        body {
-            /* background: linear-gradient(to bottom, #0b132b, #1c2541);
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            position: relative;
-            */
+        html {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
 
-            background: linear-gradient(to bottom, #0b132b, #1c2541);
+        body {
+            width: 100%;
             min-height: 100vh;
             min-height: 100svh;
-            height: auto;
+            background: linear-gradient(to bottom, #0b132b, #1c2541);
             overflow-x: hidden;
             overflow-y: auto;
-            display: block;
             position: relative;
+            font-family: Arial, sans-serif;
         }
 
-        /* Lua no fundo */
+        /* LUA */
         .lua {
             position: absolute;
-            top: 60px;
-            right: 120px;
-            width: 90px;
-            height: 90px;
+            top: 55px;
+            right: 10%;
+            width: 75px;
+            height: 75px;
             background: #fdfcdc;
             border-radius: 50%;
-            box-shadow: 0 0 40px #fdfcdc;
+            box-shadow: 0 0 30px #fdfcdc;
         }
 
-        /* Container que atravessa a tela */
+        /* CENA DO TRENÓ */
         .cena-voo {
-            position: absolute;
-            display: flex;
-            align-items: flex-end;
-            gap: 40px;
-            /*animation: atravessarTela 12s linear infinite;*/
-            animation: atravessarTela 12s linear 1 forwards;
+            position: fixed;
+            top: 100px;
+            left: 0;
+            width: max-content;
+            z-index: 10;
+            pointer-events: none;
+
+            animation: atravessarTela 14s linear 1 forwards;
+            will-change: transform;
         }
 
-        /* Grupo animado (sobe e desce suavemente) */
         .conjunto-natal {
             display: flex;
             align-items: flex-end;
-            position: relative;
+            gap: 40px;
             animation: flutuar 2s ease-in-out infinite alternate;
         }
 
-        /* --- TRENÓ --- */
+        /* TRENÓ */
         .treno {
             position: relative;
             width: 140px;
             height: 70px;
+            flex-shrink: 0;
         }
 
         .treno-corpo {
@@ -79,7 +80,6 @@
             border-top: 6px solid #ffb703;
         }
 
-        /* Encosto do trenó */
         .treno-corpo::before {
             content: '';
             position: absolute;
@@ -92,7 +92,6 @@
             border-top: 5px solid #ffb703;
         }
 
-        /* Esqui (base) do trenó */
         .treno-esqui {
             position: absolute;
             bottom: 0;
@@ -104,7 +103,7 @@
             border-radius: 0 0 20px 10px;
         }
 
-        /* --- PAPAI NOEL --- */
+        /* PAPAI NOEL */
         .papai-noel {
             position: absolute;
             top: -28px;
@@ -119,7 +118,6 @@
             position: relative;
         }
 
-        /* Barba */
         .noel-cabeca::after {
             content: '';
             position: absolute;
@@ -127,11 +125,10 @@
             left: -2px;
             width: 28px;
             height: 18px;
-            background: #fff;
+            background: white;
             border-radius: 0 0 15px 15px;
         }
 
-        /* Gorro */
         .noel-gorro {
             position: absolute;
             top: -14px;
@@ -142,7 +139,6 @@
             border-radius: 15px 15px 0 0;
         }
 
-        /* Pompom do gorro */
         .noel-gorro::before {
             content: '';
             position: absolute;
@@ -150,11 +146,11 @@
             left: -6px;
             width: 10px;
             height: 10px;
-            background: #fff;
+            background: white;
             border-radius: 50%;
         }
 
-        /* --- RÉDEA (CORDA) --- */
+        /* RÉDEA */
         .redea {
             width: 70px;
             height: 25px;
@@ -163,14 +159,16 @@
             margin-bottom: 35px;
             margin-left: -10px;
             margin-right: -10px;
+            flex-shrink: 0;
         }
 
-        /* --- RENA (RUDOLPH) --- */
+        /* RENA */
         .rena {
             position: relative;
             width: 80px;
             height: 75px;
             margin-bottom: 10px;
+            flex-shrink: 0;
         }
 
         .rena-corpo {
@@ -183,7 +181,6 @@
             border-radius: 15px;
         }
 
-        /* Pescoço e cabeça */
         .rena-cabeca {
             position: absolute;
             top: 8px;
@@ -194,19 +191,17 @@
             border-radius: 10px 15px 10px 5px;
         }
 
-        /* Nariz vermelho */
         .rena-nariz {
             position: absolute;
             top: 6px;
             right: -5px;
             width: 9px;
             height: 9px;
-            background: #ff0000;
+            background: red;
             border-radius: 50%;
-            box-shadow: 0 0 8px #ff0000;
+            box-shadow: 0 0 8px red;
         }
 
-        /* Chifres */
         .rena-chifre {
             position: absolute;
             top: -14px;
@@ -227,7 +222,6 @@
             background: #e0ac69;
         }
 
-        /* Pernas da rena */
         .perna {
             position: absolute;
             bottom: 0;
@@ -240,35 +234,38 @@
 
         .perna.tras {
             left: 16px;
-            animation: galopar 0.4s ease-in-out infinite alternate;
+            animation: galopar .4s ease-in-out infinite alternate;
         }
 
         .perna.frente {
             left: 50px;
-            animation: galopar 0.4s ease-in-out infinite alternate-reverse;
+            animation: galopar .4s ease-in-out infinite alternate-reverse;
         }
 
+        /* MENSAGEM */
         .msg-natal {
-            /* color: white; */
-
-            position: absolute;
-            bottom: 30px;
+            position: relative;
             width: 100%;
+            padding: 270px 12px 45px;
             text-align: center;
-            color: #fff;
+            color: white;
             font-size: 30px;
             font-weight: bold;
-            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            line-height: 1.5;
+            text-shadow: 0 0 10px red, 0 0 20px red;
             animation: piscar 1s infinite alternate;
-
         }
 
+        /* FOTOGRAFIAS */
         .imgs {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
         .img-p {
@@ -289,64 +286,59 @@
             display: block;
         }
 
-
-
-        /* NEVE CAINDO */
+        /* NEVE */
         .neve {
             position: fixed;
-            top: -10px;
+            top: -20px;
             color: white;
             font-size: 15px;
             pointer-events: none;
-            z-index: 1000;
-            animation: cair linear infinite;
-            text-shadow: 0 0 5px white;
+            z-index: 20;
+            animation: cair linear forwards;
+            will-change: transform, opacity;
         }
 
-        /* --- ANIMAÇÕES --- */
+        /* ANIMAÇÕES */
         @keyframes atravessarTela {
             0% {
-                left: -350px;
+                transform: translateX(100vw);
             }
 
             100% {
-                left: 110vw;
+                transform: translateX(-100%);
             }
         }
 
         @keyframes flutuar {
-            0% {
-                transform: translateY(0px) rotate(-2deg);
+            from {
+                transform: translateY(0) rotate(-2deg);
             }
 
-            100% {
-                transform: translateY(-25px) rotate(2deg);
+            to {
+                transform: translateY(-18px) rotate(2deg);
             }
         }
 
         @keyframes galopar {
-            0% {
+            from {
                 transform: rotate(-25deg);
             }
 
-            100% {
+            to {
                 transform: rotate(25deg);
             }
         }
 
         @keyframes piscar {
-            0% {
+            from {
                 opacity: 1;
-                color: #ffffff;
-                text-shadow: 0 0 10px red, 0 0 20px red;
+                color: white;
             }
 
-            100% {
-                opacity: 0.3;
-                color: #ff0000;
-                text-shadow: 0 0 15px white, 0 0 30px white;
+            to {
+                opacity: .75;
+                color: #ffdddd;
             }
-
         }
 
         @keyframes cair {
@@ -356,25 +348,78 @@
             }
 
             100% {
-                transform: translateY(110vh) translateX(50px);
-                opacity: 0.3;
+                transform: translateY(105vh) translateX(35px);
+                opacity: .2;
             }
         }
 
+        /* CELULARES */
         @media (max-width: 768px) {
+
+            .lua {
+                top: 35px;
+                right: 8%;
+                width: 55px;
+                height: 55px;
+                box-shadow: 0 0 15px #fdfcdc;
+            }
+
+            .cena-voo {
+                top: 95px;
+            }
+
+            .conjunto-natal {
+                gap: 20px;
+                transform: scale(.85);
+                transform-origin: left bottom;
+            }
+
             .msg-natal {
+                padding-top: 230px;
+                padding-bottom: 35px;
                 font-size: 22px;
+            }
+
+            .imgs {
+                gap: 10px;
+            }
+
+            .img-p {
+                width: 90px;
+                height: 90px;
             }
 
             .neve {
                 text-shadow: none;
             }
+        }
 
-            .lua {
-                box-shadow: none;
+        @media (max-width: 360px) {
+
+            .conjunto-natal {
+                transform: scale(.7);
+                transform-origin: left bottom;
+            }
+
+            .msg-natal {
+                font-size: 20px;
+            }
+
+            .img-p {
+                width: 82px;
+                height: 82px;
             }
         }
-        
+
+        /* ECONOMIA DE BATERIA */
+        @media (prefers-reduced-motion: reduce) {
+            .conjunto-natal,
+            .perna,
+            .msg-natal {
+                animation: none;
+            }
+        }
+
     </style>
 </head>
 
@@ -382,85 +427,105 @@
 
     <div class="lua"></div>
 
+    <!-- TRENÓ -->
     <div class="cena-voo">
+
         <div class="conjunto-natal">
 
-            <!-- Trenó e Papai Noel -->
             <div class="treno">
+
                 <div class="papai-noel">
                     <div class="noel-cabeca">
                         <div class="noel-gorro"></div>
                     </div>
                 </div>
+
                 <div class="treno-corpo"></div>
                 <div class="treno-esqui"></div>
+
             </div>
 
-            <!-- Corda ligando o trenó à rena -->
             <div class="redea"></div>
 
-            <!-- Rena -->
             <div class="rena">
+
                 <div class="perna tras"></div>
                 <div class="perna frente"></div>
+
                 <div class="rena-corpo"></div>
+
                 <div class="rena-cabeca">
                     <div class="rena-chifre"></div>
                     <div class="rena-nariz"></div>
                 </div>
+
             </div>
 
         </div>
+
     </div>
 
+    <!-- MENSAGEM E FOTOGRAFIAS -->
     <div class="msg-natal">
+
         <div class="imgs">
+
             <div class="img-p">
                 <img src="https://scontent.frao1-1.fna.fbcdn.net/v/t39.30808-6/921270712_28963891273310393_1406442051835376806_n.avif?stp=dst-jpg_tt6&cstp=mx1006x1342&ctp=s1006x1342&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeFJSYQjf5Sw61pbcoEQP2gp7XV-wrFsasDtdX7CsWxqwDqQpPu7UqDl0Rrgh0lkZSYdvUlTM5qT1852CSaMtZyv&_nc_ohc=1Ac2FhtuDSEQ7kNvwHxanRx&_nc_oc=Adr4-hNBQOTzO2gEYosMJ1iIfH3HVwQT74F6i16MB7PVfmCN0XB5vH_elKbv5YPnJW_cWVR6V-5-uCG1SbqBaM0f&_nc_zt=23&_nc_ht=scontent.frao1-1.fna&_nc_gid=dZ_CsJKNyLH8NSbKBNCOtA&_nc_ss=7b3a8&oh=00_AQXmV3mQf7LxyDdsQsLK4pD-WNa1avEgNn0QyUHg-TMOOw&oe=6B33460D"
-                    alt="gabriel">
+                    alt="Gabriel" loading="eager">
             </div>
+
             <div class="img-p">
                 <img src="https://scontent.frao1-2.fna.fbcdn.net/v/t39.30808-6/926880073_28963891246643729_5102255791719710615_n.avif?stp=dst-jpg_tt6&cstp=mx429x576&ctp=s429x576&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeHwpRodwyxcg2zqOy58av4YNC_WZ7jgp1E0L9ZnuOCnUQJHB2u1HKnFv2EXKIy7e9YD9InWbdgd6kAHBVTTS03-&_nc_ohc=G_EOdhUTRVAQ7kNvwEtH1T4&_nc_oc=AdogldftYv6uIwnZaQo2mtyr1ZbVnq-qG_RcHkisMFI5uBgcZss6QWNI5lfUZ80Q7ug9tw5ZDZ94hyHTDr0ET77s&_nc_zt=23&_nc_ht=scontent.frao1-2.fna&_nc_gid=7TZ4qNegVxLerOWhCBjs3Q&_nc_ss=7b3a8&oh=00_AQVEzWbf7H-yEROq1FNu1AtTto4Be7XGwfJmqp_QxKsjlA&oe=6B333445"
-                    alt="Maria Luzia">
+                    alt="Maria Luzia" loading="eager">
             </div>
+
             <div class="img-p">
                 <img src="https://scontent.frao1-2.fna.fbcdn.net/v/t39.30808-6/927091439_28963891226643731_2581460045065649967_n.avif?stp=dst-jpg_tt6&cstp=mx429x576&ctp=s429x576&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeEXRdr-1dOqjYCBYscyZSquaTHtCmp2Da5pMe0KanYNroNDHmUKT-x-hEyK3ptcgLveM-dSGH-KaQLCepdayKdu&_nc_ohc=UOWVkpt5g28Q7kNvwFMAgdA&_nc_oc=AdpIA7Nasbp31kwk2VGxumSUw23E5WwDgx4nO8eypA1U5JuDXhLyDn8p7kHYQ2Q3bhP1KslggIxtue2KWcaTSjPl&_nc_zt=23&_nc_ht=scontent.frao1-2.fna&_nc_gid=boKXqwzp9OWRlVGizC-M_g&_nc_ss=7b3a8&oh=00_AQXKw1C03DgT9qXY3NQZ_P53NLeuMj8cGZSnQF1Vf4WT5w&oe=6B333BB7"
-                    alt="Maura">
+                    alt="Maura" loading="eager">
             </div>
+
             <div class="img-p">
                 <img src="https://scontent.frao1-1.fna.fbcdn.net/v/t39.30808-6/925675129_28963891403310380_8187191781672897952_n.avif?stp=dst-jpg_tt6&cstp=mx862x1149&ctp=s862x1149&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeE96E0npJuMT1vWnvf__zkFOnP68J4scYc6c_rwnixxhy4JSP0QGZVfWunI84cRWA_Ldp13W3GMhMtGbtbLIyTR&_nc_ohc=1Aupnh-geY4Q7kNvwFEh0X6&_nc_oc=AdqPD8FTOQbPRgMh0YDMCiOSRmqwkRAMnHWyRHBgaj2Cn4EssHNq0BUpHJqewc-5NBJYF8PqQ0KItKMDO0sBaWtT&_nc_zt=23&_nc_ht=scontent.frao1-1.fna&_nc_gid=Rgn0tWUqzWwx1dOKYWfzsg&_nc_ss=7b3a8&oh=00_AQUi-ktpsPbO5phuU-m1japAs5vf9UR3furif3DK2qbWUQ&oe=6B335515"
-                    alt="Wayner">
+                    alt="Wayner" loading="eager">
             </div>
+
         </div>
+
         <br>
-        Lhe desejamos um 
+
+        Lhe desejamos um
         <br>
         🎄 Feliz Natal! 🎅
+
     </div>
 
+    <!-- NEVE -->
     <script>
         function criarNeve() {
+
             const floco = document.createElement("div");
 
             floco.classList.add("neve");
-            floco.innerHTML = "❄";
+            floco.textContent = "❄";
 
             floco.style.left = Math.random() * 100 + "vw";
-            floco.style.fontSize = (Math.random() * 15 + 10) + "px";
-            floco.style.animationDuration = (Math.random() * 5 + 5) + "s";
+            floco.style.fontSize = (Math.random() * 10 + 10) + "px";
+            floco.style.animationDuration = (Math.random() * 5 + 6) + "s";
             floco.style.opacity = Math.random();
 
             document.body.appendChild(floco);
 
             setTimeout(() => {
                 floco.remove();
-            }, 10000);
+            }, 12000);
         }
 
-        //setInterval(criarNeve, 150);
-        setInterval(criarNeve, 600);
+        // Neve mais leve para celulares
+        const intervaloNeve = window.innerWidth <= 768 ? 900 : 500;
+
+        setInterval(criarNeve, intervaloNeve);
     </script>
 
 </body>
-
 </html>
