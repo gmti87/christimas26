@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <head>
     <meta charset="UTF-8">
     <title>Trenó do Papai Noel em CSS</title>
@@ -12,11 +14,21 @@
         }
 
         body {
-            background: linear-gradient(to bottom, #0b132b, #1c2541);
+            /* background: linear-gradient(to bottom, #0b132b, #1c2541);
             height: 100vh;
             overflow: hidden;
             display: flex;
             align-items: center;
+            position: relative;
+            */
+
+            background: linear-gradient(to bottom, #0b132b, #1c2541);
+            min-height: 100vh;
+            min-height: 100svh;
+            height: auto;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: block;
             position: relative;
         }
 
@@ -38,7 +50,8 @@
             display: flex;
             align-items: flex-end;
             gap: 40px;
-            animation: atravessarTela 12s linear infinite;
+            /*animation: atravessarTela 12s linear infinite;*/
+            animation: atravessarTela 12s linear 1 forwards;
         }
 
         /* Grupo animado (sobe e desce suavemente) */
