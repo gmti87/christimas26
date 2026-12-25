@@ -53,7 +53,7 @@
 
             animation: atravessarTela 14s linear 1 forwards;
             will-change: transform;
-            */
+            
             position: fixed;
             top: 100px;
             left: 0;
@@ -62,16 +62,24 @@
             pointer-events: none;
         
             animation: atravessarTela 14s linear infinitive;
-            /* animation: atravessarTela 14s linear 1 forwards; */
+            animation: atravessarTela 14s linear 1 forwards; 
             will-change: transform, opacity;
-}
+            */
+
+            position: fixed;
+            top: 100px;
+            left: 0;
+            width: max-content;
+            z-index: 10;
+            pointer-events: none;
+            animation: atravessarTela 14s linear infinite;
         }
 
         .conjunto-natal {
             display: flex;
             align-items: flex-end;
             gap: 40px;
-            animation: flutuar 2s ease-in-out infinite alternate;
+            /*animation: flutuar 2s ease-in-out infinite alternate;*/
         }
 
         /* TRENÓ */
@@ -313,22 +321,21 @@
         /* ANIMAÇÕES */
         @keyframes atravessarTela {
             0% {
-                transform: translateX(-100%);
+                left: -300px;
                 opacity: 1;
             }
         
             90% {
                 opacity: 1;
             }
-
-            99.0% {
+        
+            99% {
                 opacity: 0;
             }
         
             100% {
-                transform: translateX(100vw);
+                left: 100%;
                 opacity: 0;
-                /* visibility: hidden; /*
             }
         }
         
